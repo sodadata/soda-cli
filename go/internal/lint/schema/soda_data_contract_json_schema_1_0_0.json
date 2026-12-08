@@ -823,12 +823,13 @@
                                   "$ref": "#/$defs/threshold"
                                 },
                                 "valid_values": {
-                                  "description": "List of valid values. Supports all strings or numbers.",
+                                  "description": "List of valid values. Supports strings, numbers or booleans.",
                                   "type": "array",
                                   "items": {
                                     "type": [
                                       "number",
-                                      "string"
+                                      "string",
+                                      "boolean"
                                     ]
                                   }
                                 },
@@ -851,12 +852,13 @@
                                   }
                                 },
                                 "invalid_values": {
-                                  "description": "List of invalid values. Supports all strings or all numbers.",
+                                  "description": "List of invalid values. Supports strings, numbers or booleans.",
                                   "type": "array",
                                   "items": {
                                     "type": [
                                       "number",
-                                      "string"
+                                      "string",
+                                      "boolean"
                                     ]
                                   }
                                 },
