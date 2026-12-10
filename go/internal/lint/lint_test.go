@@ -31,6 +31,33 @@ columns:
 	}
 }
 
+func TestLintFile_BooleanValidityValues(t *testing.T) {
+	for _, validity := range []string{"valid_values: [true, false]", "valid_values: [true]", "invalid_values: [false]"} {
+		t.Run(validity, func(t *testing.T) {
+			f := filepath.Join(t.TempDir(), "contract.yml")
+			os.WriteFile(f, []byte(`
+dataset: my_ds/db/schema/orders
+columns:
+  - name: is_current
+    checks:
+      - invalid:
+          `+validity+`
+`), 0644)
+
+			result, err := LintFile(f)
+			if err != nil {
+				t.Fatalf("unexpected error: %v", err)
+			}
+			if !result.Valid {
+				for _, e := range result.Errors {
+					t.Logf("  %s: %s", e.Path, e.Message)
+				}
+				t.Fatalf("expected valid, got %d errors", len(result.Errors))
+			}
+		})
+	}
+}
+
 func TestLintFile_YAMLParseError(t *testing.T) {
 	dir := t.TempDir()
 	f := filepath.Join(dir, "bad.yml")
